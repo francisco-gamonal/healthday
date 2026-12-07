@@ -22,6 +22,7 @@ import {
   resolveBackFrom,
   type BackFrom,
 } from "../lib/nav-back";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 
 type GlucoseChoice = "antes" | "despues" | "omitir";
@@ -144,7 +145,9 @@ function save() {
       (glucoseChoice.value === "antes" || glucoseChoice.value === "despues")
     ) {
       const from = encodeURIComponent(backFrom.value);
-      window.location.href = `/glucosa?moment=${glucoseChoice.value}&session=${entry.id}&from=${from}`;
+      window.location.href = appPath(
+        `/glucosa?moment=${glucoseChoice.value}&session=${entry.id}&from=${from}`,
+      );
       return;
     }
     saved.value = true;

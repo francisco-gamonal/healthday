@@ -23,6 +23,7 @@ import {
   resolveBackFrom,
   type BackFrom,
 } from "../lib/nav-back";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 
 const glucoseEnabled = ref(true);
@@ -277,7 +278,7 @@ function save() {
       >
         {{ backLabel }}
       </button>
-      <a href="/ajustes" class="mt-3 text-sm font-medium text-teal">Ir a Ajustes</a>
+      <a :href="appPath('/ajustes')" class="mt-3 text-sm font-medium text-teal">Ir a Ajustes</a>
     </section>
 
     <section
@@ -404,7 +405,7 @@ function save() {
               >
                 Puntual
               </button>.
-              <a href="/actividad" class="mt-2 block font-medium text-teal"
+              <a :href="appPath('/actividad')" class="mt-2 block font-medium text-teal"
                 >Registrar actividad</a
               >
             </div>

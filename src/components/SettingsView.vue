@@ -3,6 +3,7 @@ import { onMounted, ref } from "vue";
 import { Download, LogOut, Trash2, User } from "@lucide/vue";
 import AppTabBar from "./AppTabBar.vue";
 import { clearHealthData, downloadHealthData } from "../lib/local-data";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 
 const name = ref("Usuario");
@@ -45,7 +46,7 @@ function eraseAll() {
     return;
   }
   clearHealthData();
-  window.location.replace("/");
+  window.location.replace(appPath("/"));
 }
 
 async function installApp() {
@@ -69,7 +70,7 @@ function logout() {
   localStorage.removeItem(STORAGE.userName);
   localStorage.removeItem(STORAGE.userEmail);
   localStorage.removeItem(STORAGE.userPhoto);
-  window.location.replace("/login");
+  window.location.replace(appPath("/login"));
 }
 
 onMounted(() => {
@@ -202,9 +203,9 @@ onMounted(() => {
       </section>
 
       <nav class="mb-4 flex flex-col gap-2 text-sm" aria-label="Información">
-        <a href="/privacidad" class="font-medium text-teal">Privacidad</a>
-        <a href="/aviso" class="font-medium text-teal">Aviso médico</a>
-        <a href="/contacto" class="font-medium text-teal">Contacto</a>
+        <a :href="appPath('/privacidad')" class="font-medium text-teal">Privacidad</a>
+        <a :href="appPath('/aviso')" class="font-medium text-teal">Aviso médico</a>
+        <a :href="appPath('/contacto')" class="font-medium text-teal">Contacto</a>
       </nav>
 
       <button

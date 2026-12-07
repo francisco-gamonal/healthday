@@ -1,4 +1,5 @@
 ---
+import { appPath } from "../lib/paths";
 ---
 
 <main
@@ -20,7 +21,7 @@
   <div class="relative z-10 flex w-full max-w-sm flex-col items-center text-center">
     <div class="splash-logo mb-6 w-[min(72vw,280px)]">
       <img
-        src="/logo-transparent.png"
+        src={appPath("/logo-transparent.png")}
         alt="Healthday"
         width="560"
         height="420"

@@ -15,6 +15,14 @@ const {
 } = Astro.props;
 
 const webManifestLink = pwaInfo?.webManifest?.href;
+const rawBase = import.meta.env.BASE_URL ?? "/";
+const publicBase =
+  !rawBase || rawBase === "/"
+    ? "/"
+    : rawBase.endsWith("/")
+      ? rawBase
+      : `${rawBase}/`;
+const loginPath = `${publicBase}login`;
 ---
 
 <!doctype html>
@@ -31,13 +39,13 @@ const webManifestLink = pwaInfo?.webManifest?.href;
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Healthday" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${publicBase}favicon.svg`} />
     {
       requireSession && (
-        <script is:inline>
+        <script is:inline define:vars={{ loginPath }}>
           try {
             if (localStorage.getItem("healthday:hasSession") !== "1") {
-              location.replace("/login");
+              location.replace(loginPath);
             }
           } catch (e) {
             /* sin almacenamiento, se sigue a la pantalla */
@@ -45,7 +53,7 @@ const webManifestLink = pwaInfo?.webManifest?.href;
         </script>
       )
     }
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href={`${publicBase}icons/icon-192.png`} />
     {webManifestLink && <link rel="manifest" href={webManifestLink} />}
     <title>{title}</title>
   </head>

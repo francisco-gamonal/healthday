@@ -1,3 +1,5 @@
+import { appPath } from "./paths";
+
 export type BackFrom = "home" | "progreso" | "plan";
 
 export function resolveBackFrom(
@@ -17,9 +19,9 @@ export function resolveBackFrom(
 }
 
 export function backHrefFor(from: BackFrom): string {
-  if (from === "progreso") return "/progreso";
-  if (from === "plan") return "/plan";
-  return "/home";
+  if (from === "progreso") return appPath("/progreso");
+  if (from === "plan") return appPath("/plan");
+  return appPath("/home");
 }
 
 export function backLabelFor(from: BackFrom): string {

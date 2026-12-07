@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 
 const loading = ref(false);
@@ -52,7 +53,7 @@ function completeLogin(user: {
 }) {
   persistSession(user);
   loading.value = false;
-  window.location.replace("/home");
+  window.location.replace(appPath("/home"));
 }
 
 async function loadGoogleScript(): Promise<void> {
@@ -162,7 +163,7 @@ onMounted(() => {
       <div class="mb-6 flex flex-col items-center text-center">
         <div class="mb-4 w-[min(68vw,220px)]">
           <img
-            src="/logo-transparent.png"
+            :src="appPath('/logo-transparent.png')"
             alt="Healthday"
             width="440"
             height="330"

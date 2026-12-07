@@ -8,6 +8,7 @@ import SplashScreen from "../components/SplashScreen.astro";
 </BaseLayout>
 
 <script>
+  import { appPath } from "../lib/paths";
   import { STORAGE } from "../lib/storage-keys";
 
   const params = new URLSearchParams(window.location.search);
@@ -22,14 +23,14 @@ import SplashScreen from "../components/SplashScreen.astro";
       const hasSession = localStorage.getItem(STORAGE.hasSession) === "1";
 
       if (!onboardingDone) {
-        window.location.replace("/onboarding");
+        window.location.replace(appPath("/onboarding"));
         return;
       }
       if (!hasSession) {
-        window.location.replace("/login");
+        window.location.replace(appPath("/login"));
         return;
       }
-      window.location.replace("/home");
+      window.location.replace(appPath("/home"));
     }, SPLASH_MS);
   }
 </script>

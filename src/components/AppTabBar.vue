@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { CalendarDays, ChartNoAxesColumn, Home, Settings } from "@lucide/vue";
+import { appPath } from "../lib/paths";
 
 withDefaults(
   defineProps<{
@@ -16,7 +17,7 @@ withDefaults(
   >
     <div class="mx-auto grid max-w-md grid-cols-4">
       <a
-        href="/home"
+        :href="appPath('/home')"
         class="flex flex-col items-center gap-0.5 py-1.5 text-[10px]"
         :class="active === 'home' ? 'font-medium text-teal' : 'text-mute'"
         :aria-current="active === 'home' ? 'page' : undefined"
@@ -29,7 +30,7 @@ withDefaults(
         Hoy
       </a>
       <a
-        href="/plan"
+        :href="appPath('/plan')"
         class="flex flex-col items-center gap-0.5 py-1.5 text-[10px]"
         :class="active === 'plan' ? 'font-medium text-teal' : 'text-mute'"
         :aria-current="active === 'plan' ? 'page' : undefined"
@@ -42,7 +43,7 @@ withDefaults(
         Plan
       </a>
       <a
-        href="/progreso"
+        :href="appPath('/progreso')"
         class="flex flex-col items-center gap-0.5 py-1.5 text-[10px]"
         :class="active === 'progress' ? 'font-medium text-teal' : 'text-mute'"
         :aria-current="active === 'progress' ? 'page' : undefined"
@@ -55,7 +56,7 @@ withDefaults(
         Progreso
       </a>
       <a
-        href="/ajustes"
+        :href="appPath('/ajustes')"
         class="flex flex-col items-center gap-0.5 py-1.5 text-[10px]"
         :class="active === 'settings' ? 'font-medium text-teal' : 'text-mute'"
         :aria-current="active === 'settings' ? 'page' : undefined"

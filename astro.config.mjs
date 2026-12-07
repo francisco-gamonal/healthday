@@ -3,7 +3,13 @@ import vue from "@astrojs/vue";
 import tailwindcss from "@tailwindcss/vite";
 import AstroPWA from "@vite-pwa/astro";
 
+/** En Pages el sitio vive en /healthday/. En local el base sigue siendo /. */
+const pages = process.env.GITHUB_PAGES === "true";
+const base = pages ? "/healthday" : "/";
+
 export default defineConfig({
+  site: pages ? "https://francisco-gamonal.github.io" : undefined,
+  base,
   integrations: [
     vue(),
     AstroPWA({
@@ -17,21 +23,21 @@ export default defineConfig({
         background_color: "#f7f5f2",
         display: "standalone",
         orientation: "portrait",
-        start_url: "/",
+        start_url: base.endsWith("/") ? base : `${base}/`,
         lang: "es",
         icons: [
           {
-            src: "/icons/icon-192.png",
+            src: `${base.endsWith("/") ? base : `${base}/`}icons/icon-192.png`,
             sizes: "192x192",
             type: "image/png",
           },
           {
-            src: "/icons/icon-512.png",
+            src: `${base.endsWith("/") ? base : `${base}/`}icons/icon-512.png`,
             sizes: "512x512",
             type: "image/png",
           },
           {
-            src: "/icons/icon-512.png",
+            src: `${base.endsWith("/") ? base : `${base}/`}icons/icon-512.png`,
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
@@ -39,7 +45,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallback: "/",
+        navigateFallback: base.endsWith("/") ? base : `${base}/`,
         globPatterns: ["**/*.{js,css,html,svg,png,ico,webp,woff2}"],
       },
       devOptions: {

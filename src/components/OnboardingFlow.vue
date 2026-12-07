@@ -8,6 +8,7 @@ import {
   Scale,
   Waves,
 } from "@lucide/vue";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 
 const step = ref(0);
@@ -43,7 +44,7 @@ function finish(skipped: boolean) {
       skipped ? "0" : glucoseEnabled.value ? "1" : "0",
     );
   }
-  window.location.replace("/login");
+  window.location.replace(appPath("/login"));
 }
 
 function selectGlucose(value: boolean) {
@@ -69,7 +70,7 @@ function selectGlucose(value: boolean) {
       >
         <div class="mb-6 w-[min(70vw,240px)]">
           <img
-            src="/logo-transparent.png"
+            :src="appPath('/logo-transparent.png')"
             alt=""
             width="480"
             height="360"

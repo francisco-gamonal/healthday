@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { appPath } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -9,7 +10,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <main
     class="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-10"
   >
-    <a href="/ajustes" class="text-sm font-medium text-teal">Volver</a>
+    <a href={appPath("/ajustes")} class="text-sm font-medium text-teal">Volver</a>
     <h1 class="mt-4 text-2xl font-semibold text-navy">Privacidad</h1>
     <div class="mt-4 space-y-3 text-sm leading-relaxed text-ink">
       <p>

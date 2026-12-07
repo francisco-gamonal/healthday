@@ -22,6 +22,7 @@ import {
   reconcilePlanWithSessions,
 } from "../lib/local-plan";
 import { getWeightByDate, listRecentWeights } from "../lib/local-weights";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 import type { ActivitySession, WeightEntry } from "../data/types";
 
@@ -127,7 +128,7 @@ function load() {
 onMounted(load);
 
 function go(path: string) {
-  window.location.href = path;
+  window.location.href = appPath(path);
 }
 
 function sessionLine(s: ActivitySession): string {

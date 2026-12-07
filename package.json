@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:pages": "GITHUB_PAGES=true astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

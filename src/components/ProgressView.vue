@@ -21,6 +21,7 @@ import { deleteActivity, listActivities } from "../lib/local-activities";
 import { deleteGlucose, listGlucose } from "../lib/local-glucose";
 import { unlinkSessionFromPlan } from "../lib/local-plan";
 import { deleteWeight, listWeights } from "../lib/local-weights";
+import { appPath } from "../lib/paths";
 import { STORAGE } from "../lib/storage-keys";
 
 type Tab = "actividad" | "peso" | "glucosa";
@@ -251,15 +252,19 @@ function load() {
 }
 
 function editSession(id: string) {
-  window.location.href = `/actividad?id=${encodeURIComponent(id)}&from=progreso`;
+  window.location.href = appPath(
+    `/actividad?id=${encodeURIComponent(id)}&from=progreso`,
+  );
 }
 
 function editWeight(id: string) {
-  window.location.href = `/peso?id=${encodeURIComponent(id)}&from=progreso`;
+  window.location.href = appPath(`/peso?id=${encodeURIComponent(id)}&from=progreso`);
 }
 
 function editGlucose(id: string) {
-  window.location.href = `/glucosa?id=${encodeURIComponent(id)}&from=progreso`;
+  window.location.href = appPath(
+    `/glucosa?id=${encodeURIComponent(id)}&from=progreso`,
+  );
 }
 
 function removeSession(id: string) {
@@ -282,9 +287,9 @@ function removeGlucose(id: string) {
 }
 
 const registerHref = computed(() => {
-  if (tab.value === "peso") return "/peso?from=progreso";
-  if (tab.value === "glucosa") return "/glucosa?from=progreso";
-  return "/actividad?from=progreso";
+  if (tab.value === "peso") return appPath("/peso?from=progreso");
+  if (tab.value === "glucosa") return appPath("/glucosa?from=progreso");
+  return appPath("/actividad?from=progreso");
 });
 
 const registerLabel = computed(() => {
@@ -460,7 +465,7 @@ onMounted(load);
               No hay sesiones en esta semana.
             </p>
             <a
-              href="/actividad?from=progreso"
+              :href="appPath('/actividad?from=progreso')"
               class="mt-2 inline-block text-sm font-medium text-teal"
               >Registrar actividad</a
             >
@@ -517,7 +522,7 @@ onMounted(load);
           >
             <p class="text-sm text-mute">Aún no hay pesos para graficar.</p>
             <a
-              href="/peso?from=progreso"
+              :href="appPath('/peso?from=progreso')"
               class="mt-2 inline-block text-sm font-medium text-teal"
               >Registrar peso</a
             >
@@ -575,7 +580,7 @@ onMounted(load);
           >
             <p class="text-sm text-mute">Aún no hay pesos guardados.</p>
             <a
-              href="/peso?from=progreso"
+              :href="appPath('/peso?from=progreso')"
               class="mt-2 inline-block text-sm font-medium text-teal"
               >Registrar peso</a
             >
@@ -662,7 +667,7 @@ onMounted(load);
           >
             <p class="text-sm text-mute">Aún no hay glucosa para graficar.</p>
             <a
-              href="/glucosa?from=progreso"
+              :href="appPath('/glucosa?from=progreso')"
               class="mt-2 inline-block text-sm font-medium text-teal"
               >Registrar glucosa</a
             >
@@ -719,7 +724,7 @@ onMounted(load);
           >
             <p class="text-sm text-mute">Aún no hay glucosa guardada.</p>
             <a
-              href="/glucosa?from=progreso"
+              :href="appPath('/glucosa?from=progreso')"
               class="mt-2 inline-block text-sm font-medium text-teal"
               >Registrar glucosa</a
             >

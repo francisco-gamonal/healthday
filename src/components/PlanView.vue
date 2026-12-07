@@ -15,6 +15,7 @@ import {
   weekdayLetter,
 } from "../lib/dates";
 import { activitiesForDate } from "../lib/local-activities";
+import { appPath } from "../lib/paths";
 import {
   deletePlanItem,
   planItemsForDate,
@@ -124,7 +125,7 @@ function remove(id: string) {
 }
 
 function register(id: string) {
-  window.location.href = `/actividad?plan=${id}&from=plan`;
+  window.location.href = appPath(`/actividad?plan=${id}&from=plan`);
 }
 
 function planItemLine(item: PlanItem): string {
