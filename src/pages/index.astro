@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SplashScreen from "../components/SplashScreen.astro";
+---
+
+<BaseLayout title="Healthday">
+  <SplashScreen />
+</BaseLayout>
+
+<script>
+  import { STORAGE } from "../lib/storage-keys";
+
+  const params = new URLSearchParams(window.location.search);
+  // ?hold=1 mantiene el splash (útil para revisar)
+  if (params.get("hold") === "1") {
+    // no-op
+  } else {
+    const SPLASH_MS = 2000;
+
+    window.setTimeout(() => {
+      const onboardingDone = localStorage.getItem(STORAGE.onboardingDone) === "1";
+      const hasSession = localStorage.getItem(STORAGE.hasSession) === "1";
+
+      if (!onboardingDone) {
+        window.location.replace("/onboarding");
+        return;
+      }
+      if (!hasSession) {
+        window.location.replace("/login");
+        return;
+      }
+      window.location.replace("/home");
+    }, SPLASH_MS);
+  }
+</script>

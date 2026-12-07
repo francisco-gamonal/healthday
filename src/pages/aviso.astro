@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Aviso médico · Healthday"
+  description="Healthday no sustituye a un profesional sanitario."
+>
+  <main
+    class="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-10"
+  >
+    <a href="/ajustes" class="text-sm font-medium text-teal">Volver</a>
+    <h1 class="mt-4 text-2xl font-semibold text-navy">Aviso médico</h1>
+    <div class="mt-4 space-y-3 text-sm leading-relaxed text-ink">
+      <p>
+        Healthday es un diario para anotar movimiento, peso y glucosa. No
+        diagnostica, no trata y no sustituye a un médico ni a otro profesional
+        sanitario.
+      </p>
+      <p>
+        Los valores son los que tú escribes. La app no los interpreta ni avisa
+        si están fuera de un rango clínico.
+      </p>
+      <p>
+        Si tienes dudas sobre tu peso, tu glucosa o tu actividad, consulta con
+        quien lleve tu salud.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

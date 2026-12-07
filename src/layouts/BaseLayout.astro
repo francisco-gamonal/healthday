@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import { pwaInfo } from "virtual:pwa-info";
+
+interface Props {
+  title?: string;
+  description?: string;
+  requireSession?: boolean;
+}
+
+const {
+  title = "Healthday",
+  description = "Tu día, en movimiento — hábitos personales de bienestar",
+  requireSession = false,
+} = Astro.props;
+
+const webManifestLink = pwaInfo?.webManifest?.href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Healthday" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      requireSession && (
+        <script is:inline>
+          try {
+            if (localStorage.getItem("healthday:hasSession") !== "1") {
+              location.replace("/login");
+            }
+          } catch (e) {
+            /* sin almacenamiento, se sigue a la pantalla */
+          }
+        </script>
+      )
+    }
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    {webManifestLink && <link rel="manifest" href={webManifestLink} />}
+    <title>{title}</title>
+  </head>
+  <body class="bg-cream text-ink antialiased">
+    <slot />
+    <script>
+      import { registerSW } from "virtual:pwa-register";
+      registerSW({ immediate: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healthday — Modelo de datos MVP</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --teal: #2a9d8f;
+      --sun: #f4a261;
+      --bg: #f7f5f2;
+      --ink: #1a1a1a;
+      --mute: #6b7280;
+      --line: #d6d3d1;
+      --white: #fff;
+      --page: #e8e4df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .page { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; color: var(--navy); }
+    h1 span { color: var(--teal); }
+    .lead { margin: 0 0 24px; color: var(--mute); }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .nav-links a {
+      color: var(--teal);
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    section {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+    .entities {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .entity {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .entity header {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .entity header.teal { background: var(--teal); }
+    .entity header.sun { background: #c2783a; }
+    .entity header.mute { background: #4b5563; }
+    .entity ul {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+    .entity li {
+      padding: 5px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .entity li:last-child { border-bottom: 0; }
+    .entity .type { color: var(--mute); font-family: ui-monospace, monospace; font-size: 11px; }
+    .entity .pk { color: var(--sun); font-weight: 600; }
+    .entity .fk { color: var(--teal); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--mute); font-weight: 500; font-size: 12px; }
+    code {
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .flow .step {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .flow .arrow { color: var(--mute); }
+    .enums { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      background: var(--bg);
+    }
+    .chip strong { color: var(--navy); }
+    .note {
+      font-size: 13px;
+      color: var(--mute);
+      margin: 8px 0 0;
+    }
+    .files {
+      font-size: 13px;
+      margin: 0;
+      padding-left: 18px;
+      color: var(--mute);
+    }
+    .files code { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Health<span>day</span> — Modelo de datos MVP</h1>
+    <p class="lead">Local-first (IndexedDB). Nube opcional tras Google Sign-In. Una persona por cuenta.</p>
+
+    <div class="nav-links">
+      <a href="./index.html">← Wireframes</a>
+    </div>
+
+    <section>
+      <h2>Entidades</h2>
+      <div class="entities">
+        <article class="entity">
+          <header>UserSettings</header>
+          <ul>
+            <li><span class="pk">id</span><span class="type">"settings"</span></li>
+            <li><span>userId</span><span class="type">string | null</span></li>
+            <li><span>displayName / email</span><span class="type">string | null</span></li>
+            <li><span>glucoseEnabled</span><span class="type">boolean</span></li>
+            <li><span>cloudSyncEnabled</span><span class="type">boolean</span></li>
+            <li><span>weightUnit</span><span class="type">"kg"</span></li>
+            <li><span>onboardingDone</span><span class="type">boolean</span></li>
+            <li><span>updatedAt</span><span class="type">ISO</span></li>
+          </ul>
+        </article>
+
+        <article class="entity">
+          <header class="teal">ActivitySession</header>
+          <ul>
+            <li><span class="pk">id</span><span class="type">uuid</span></li>
+            <li><span>type</span><span class="type">ActivityType</span></li>
+            <li><span>date</span><span class="type">YYYY-MM-DD</span></li>
+            <li><span>startTime / endTime</span><span class="type">HH:mm</span></li>
+            <li><span>fatigue</span><span class="type">FatigueLevel</span></li>
+            <li><span>notes</span><span class="type">string | null</span></li>
+            <li><span class="fk">glucoseBeforeId</span><span class="type">fk?</span></li>
+            <li><span class="fk">glucoseAfterId</span><span class="type">fk?</span></li>
+            <li><span>syncStatus</span><span class="type">SyncStatus</span></li>
+          </ul>
+        </article>
+
+        <article class="entity">
+          <header class="sun">WeightEntry</header>
+          <ul>
+            <li><span class="pk">id</span><span class="type">uuid</span></li>
+            <li><span>date</span><span class="type">YYYY-MM-DD</span></li>
+            <li><span>kg</span><span class="type">number</span></li>
+            <li><span>syncStatus</span><span class="type">SyncStatus</span></li>
+          </ul>
+        </article>
+
+        <article class="entity">
+          <header class="mute">GlucoseEntry</header>
+          <ul>
+            <li><span class="pk">id</span><span class="type">uuid</span></li>
+            <li><span>date / time</span><span class="type">día + HH:mm</span></li>
+            <li><span>valueMgDl</span><span class="type">number</span></li>
+            <li><span>moment</span><span class="type">GlucoseMoment</span></li>
+            <li><span class="fk">activitySessionId</span><span class="type">fk?</span></li>
+            <li><span>syncStatus</span><span class="type">SyncStatus</span></li>
+          </ul>
+        </article>
+
+        <article class="entity">
+          <header class="teal">PlanItem</header>
+          <ul>
+            <li><span class="pk">id</span><span class="type">uuid</span></li>
+            <li><span>date</span><span class="type">YYYY-MM-DD</span></li>
+            <li><span>type</span><span class="type">ActivityType</span></li>
+            <li><span>plannedTime</span><span class="type">HH:mm | null</span></li>
+            <li><span>label</span><span class="type">string | null</span></li>
+            <li><span class="fk">completedSessionId</span><span class="type">fk?</span></li>
+            <li><span>syncStatus</span><span class="type">SyncStatus</span></li>
+          </ul>
+        </article>
+
+        <article class="entity">
+          <header class="mute">SyncQueueItem</header>
+          <ul>
+            <li><span class="pk">id</span><span class="type">uuid</span></li>
+            <li><span>collection</span><span class="type">store name</span></li>
+            <li><span>recordId</span><span class="type">string</span></li>
+            <li><span>operation</span><span class="type">upsert | delete</span></li>
+            <li><span>payload</span><span class="type">unknown</span></li>
+            <li><span>updatedAt</span><span class="type">ISO</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">
+        <strong>PlanItem</strong> = intención (calendario). <strong>ActivitySession</strong> = hecho (registro).
+        Se vinculan con <code>completedSessionId</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Enums</h2>
+      <div class="enums">
+        <span class="chip"><strong>ActivityType</strong> pesas · natacion · padel · carrera</span>
+        <span class="chip"><strong>FatigueLevel</strong> suave · normal · exigente · agotado</span>
+        <span class="chip"><strong>GlucoseMoment</strong> antes_actividad · despues_actividad · puntual</span>
+        <span class="chip"><strong>SyncStatus</strong> pending · synced · deleted</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>IndexedDB — stores</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Store</th>
+            <th>Key</th>
+            <th>Índices</th>
+            <th>Pantallas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>settings</code></td>
+            <td>id</td>
+            <td>—</td>
+            <td>Onboarding, Login, Más</td>
+          </tr>
+          <tr>
+            <td><code>activitySessions</code></td>
+            <td>id</td>
+            <td>date, type, syncStatus</td>
+            <td>Home, Registrar, Progreso</td>
+          </tr>
+          <tr>
+            <td><code>weightEntries</code></td>
+            <td>id</td>
+            <td>date, syncStatus</td>
+            <td>Home (lunes), Peso, Progreso</td>
+          </tr>
+          <tr>
+            <td><code>glucoseEntries</code></td>
+            <td>id</td>
+            <td>date, activitySessionId</td>
+            <td>Glucosa, Progreso (si enabled)</td>
+          </tr>
+          <tr>
+            <td><code>planItems</code></td>
+            <td>id</td>
+            <td>date, type</td>
+            <td>Plan, Home</td>
+          </tr>
+          <tr>
+            <td><code>syncQueue</code></td>
+            <td>id</td>
+            <td>collection, updatedAt</td>
+            <td>Background sync</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">DB: <code>healthday</code> · versión <code>1</code></p>
+    </section>
+
+    <section>
+      <h2>Flujo local → nube</h2>
+      <div class="flow">
+        <div class="step">1. UI guarda en IndexedDB<br/><code>syncStatus: pending</code></div>
+        <span class="arrow">→</span>
+        <div class="step">2. Encola<br/><code>SyncQueueItem</code></div>
+        <span class="arrow">→</span>
+        <div class="step">3. Si nube ON + online<br/><code>flush()</code></div>
+        <span class="arrow">→</span>
+        <div class="step">4. Remoto OK<br/><code>synced</code></div>
+      </div>
+      <p class="note">
+        Conflictos MVP: <strong>last-write-wins</strong> por <code>updatedAt</code>.
+        Soft delete: <code>syncStatus: deleted</code> (no borrar fila hasta sync remoto).
+      </p>
+    </section>
+
+    <section>
+      <h2>Reglas de negocio MVP</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td>Peso</td>
+            <td>Un registro por <code>date</code> (upsert). UI sugiere lunes.</td>
+          </tr>
+          <tr>
+            <td>Glucosa</td>
+            <td>Si <code>glucoseEnabled === false</code>, no se muestran ni se escriben entradas nuevas desde UI.</td>
+          </tr>
+          <tr>
+            <td>Fechas</td>
+            <td>Siempre calendario local del dispositivo (<code>YYYY-MM-DD</code>), no UTC date-only.</td>
+          </tr>
+          <tr>
+            <td>Cuenta</td>
+            <td>Una persona. <code>userId</code> de Google identifica el documento remoto.</td>
+          </tr>
+          <tr>
+            <td>Sin nube</td>
+            <td>App usable 100% offline; cola vacía o sin flush.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Archivos creados</h2>
+      <ul class="files">
+        <li><code>src/data/types.ts</code> — tipos de dominio</li>
+        <li><code>src/data/schema.ts</code> — IndexedDB + defaults</li>
+        <li><code>src/data/repositories.ts</code> — contratos de acceso</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

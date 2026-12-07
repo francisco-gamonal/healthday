@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GlucoseForm from "../components/GlucoseForm.vue";
+---
+
+<BaseLayout title="Glucosa · Healthday" requireSession>
+  <GlucoseForm client:load />
+</BaseLayout>

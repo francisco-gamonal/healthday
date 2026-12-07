@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlanView from "../components/PlanView.vue";
+---
+
+<BaseLayout title="Plan · Healthday" requireSession>
+  <PlanView client:load />
+</BaseLayout>

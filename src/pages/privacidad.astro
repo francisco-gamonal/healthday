@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacidad · Healthday"
+  description="Qué datos guarda Healthday y dónde se quedan."
+>
+  <main
+    class="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-10"
+  >
+    <a href="/ajustes" class="text-sm font-medium text-teal">Volver</a>
+    <h1 class="mt-4 text-2xl font-semibold text-navy">Privacidad</h1>
+    <div class="mt-4 space-y-3 text-sm leading-relaxed text-ink">
+      <p>
+        Healthday es un diario personal. Actividad, peso, glucosa y plan se
+        guardan en este navegador, en el almacenamiento local del sitio.
+      </p>
+      <p>
+        Esos registros no se envían a un servidor de Healthday. No hay cuenta
+        en la nube ni analítica.
+      </p>
+      <p>
+        El nombre y el correo que ves en Ajustes se quedan también en este
+        dispositivo. Si más adelante entras con Google, Google gestiona ese
+        inicio de sesión según su propia política.
+      </p>
+      <p>
+        Puedes exportar el historial o borrarlo desde Ajustes. Borrar los datos del
+        sitio en el navegador los elimina igual.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

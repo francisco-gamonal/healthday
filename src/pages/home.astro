@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeView from "../components/HomeView.vue";
+---
+
+<BaseLayout title="Hoy · Healthday" requireSession>
+  <HomeView client:load />
+</BaseLayout>

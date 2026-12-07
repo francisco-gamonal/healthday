@@ -1,0 +1,111 @@
+---
+---
+
+<main
+  class="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6"
+  aria-label="Pantalla de inicio Healthday"
+>
+  <!-- Atmosfera suave (sol) -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_28%,var(--color-sun-soft)_0%,transparent_55%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sun/25 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative z-10 flex w-full max-w-sm flex-col items-center text-center">
+    <div class="splash-logo mb-6 w-[min(72vw,280px)]">
+      <img
+        src="/logo-transparent.png"
+        alt="Healthday"
+        width="560"
+        height="420"
+        class="logo-img h-auto w-full object-contain bg-transparent"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+
+    <p
+      class="splash-tagline text-base font-medium tracking-wide text-mute"
+    >
+      Tu día, en movimiento
+    </p>
+
+    <div
+      class="splash-loader mt-10 h-1.5 w-28 overflow-hidden rounded-full bg-line"
+      role="progressbar"
+      aria-label="Cargando"
+    >
+      <div class="splash-loader-bar h-full w-1/2 rounded-full bg-teal"></div>
+    </div>
+
+  </div>
+</main>
+
+<style>
+  /* Funde el blanco residual del PNG con el fondo cream */
+  .logo-img {
+    mix-blend-mode: multiply;
+  }
+
+  .splash-logo {
+    animation: splash-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .splash-tagline {
+    animation: splash-fade 700ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .splash-loader {
+    animation: splash-fade 700ms 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .splash-loader-bar {
+    animation: splash-slide 1.2s ease-in-out infinite;
+  }
+
+  @keyframes splash-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes splash-fade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes splash-slide {
+    0% {
+      transform: translateX(-120%);
+    }
+    100% {
+      transform: translateX(220%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .splash-logo,
+    .splash-tagline,
+    .splash-loader,
+    .splash-loader-bar {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Contacto · Healthday"
+  description="Cómo contactar con quien publica Healthday."
+>
+  <main
+    class="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-10"
+  >
+    <a href="/ajustes" class="text-sm font-medium text-teal">Volver</a>
+    <h1 class="mt-4 text-2xl font-semibold text-navy">Contacto</h1>
+    <div class="mt-4 space-y-3 text-sm leading-relaxed text-ink">
+      <p>Responsable: escribe aquí tu nombre.</p>
+      <p>Correo: escribe aquí tu correo de contacto.</p>
+      <p class="text-mute">
+        Este texto es un hueco para que pongas quién publica la web y un correo
+        real antes de hacerla pública.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

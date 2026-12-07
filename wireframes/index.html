@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healthday — Wireframes MVP</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --teal: #2a9d8f;
+      --sun: #f4a261;
+      --bg: #f7f5f2;
+      --ink: #1a1a1a;
+      --mute: #6b7280;
+      --line: #d6d3d1;
+      --white: #fff;
+      --page: #e8e4df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .page-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+    .page-header h1 span:last-child { color: var(--teal); }
+    .page-header p {
+      margin: 0 0 20px;
+      color: var(--mute);
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    .toolbar label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    .toolbar select {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      font-size: 14px;
+      color: var(--ink);
+      min-width: 220px;
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--mute);
+      align-self: center;
+    }
+    .stage {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .phone {
+      width: 360px;
+      background: #1a1a1a;
+      border-radius: 32px;
+      padding: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    }
+    .notch {
+      width: 120px;
+      height: 22px;
+      background: #1a1a1a;
+      border-radius: 0 0 14px 14px;
+      margin: -4px auto 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .screen {
+      background: var(--bg);
+      border-radius: 24px;
+      min-height: 680px;
+      max-height: 740px;
+      overflow: auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .screen.hidden { display: none; }
+    .status {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 18px 0;
+      font-size: 11px;
+      color: var(--mute);
+      font-weight: 500;
+    }
+    .body {
+      flex: 1;
+      padding: 12px 16px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .body.flush { padding-bottom: 16px; }
+    .body.center {
+      justify-content: center;
+    }
+    .logo { text-align: center; padding: 16px 8px 8px; }
+    .logo-mark {
+      width: 120px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--mute);
+      background: linear-gradient(180deg, #ffe8c8 0%, #fff 55%);
+    }
+    .word { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+    .word .h { color: var(--navy); }
+    .word .d { color: var(--teal); }
+    .h1 { font-size: 20px; font-weight: 600; color: var(--navy); margin: 0; }
+    .h2 { font-size: 15px; font-weight: 600; color: var(--navy); margin: 0; }
+    .p { margin: 0; font-size: 14px; color: var(--mute); line-height: 1.4; }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      padding: 12px;
+    }
+    .box-dashed {
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .label { font-size: 12px; color: var(--mute); }
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      padding: 10px 12px;
+      font-size: 14px;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+    .field.ph { color: #9ca3af; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      background: var(--white);
+    }
+    .chip.on {
+      border-color: var(--teal);
+      background: #e6f6f3;
+      color: var(--navy);
+      font-weight: 500;
+    }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: default;
+    }
+    .btn-primary { background: var(--teal); color: #fff; width: 100%; }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--line);
+      width: 100%;
+    }
+    .btn-google {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-ghost { background: transparent; color: var(--mute); width: 100%; }
+    .g-ico {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #ea4335;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .fab {
+      position: absolute;
+      right: 16px;
+      bottom: 72px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--teal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      border: 0;
+    }
+    .tabbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 10px;
+    }
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      color: var(--mute);
+    }
+    .tab.on { color: var(--teal); font-weight: 500; }
+    .tab-ico {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid currentColor;
+      border-radius: 6px;
+    }
+    .dots { display: flex; gap: 6px; justify-content: center; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .dot.on { background: var(--teal); }
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .day {
+      font-size: 10px;
+      color: var(--mute);
+      padding: 6px 2px;
+      border-radius: 8px;
+    }
+    .day strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .day.today { background: #e6f6f3; color: var(--teal); }
+    .day.today strong { color: var(--navy); }
+    .item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .item:last-child { border-bottom: 0; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff3e6;
+      color: #b45309;
+      white-space: nowrap;
+    }
+    .badge.teal { background: #e6f6f3; color: var(--teal); }
+    .badge.mute { background: #f3f4f6; color: var(--mute); }
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+    }
+    .back { font-size: 14px; color: var(--teal); }
+    .switch {
+      width: 40px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--line);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .switch.on { background: var(--teal); }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .switch.on::after { left: 19px; }
+    .chart {
+      height: 72px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    .note { font-size: 11px; color: var(--mute); text-align: center; }
+    .grow { flex: 1; }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+    .legend {
+      width: min(100%, 280px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .legend h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .legend ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.6;
+    }
+    .legend li { margin-bottom: 4px; }
+    .legend strong { color: var(--ink); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1><span>Health</span><span>day</span> — Wireframes MVP</h1>
+      <p>Vista previa de pantallas. Elige una en el selector. Sin datos reales todavía.</p>
+    </header>
+
+    <div class="toolbar">
+      <label>
+        Pantalla
+        <select id="screen-select" aria-label="Elegir pantalla">
+          <option value="splash">1. Splash</option>
+          <option value="onboarding">2. Onboarding</option>
+          <option value="login">3. Login</option>
+          <option value="home-empty">4. Home (vacío)</option>
+          <option value="home">5. Home (con datos)</option>
+          <option value="activity">6. Registrar actividad</option>
+          <option value="weight">7. Registrar peso</option>
+          <option value="glucose">8. Registrar glucosa</option>
+          <option value="plan">9. Plan semanal</option>
+          <option value="history">10. Historial</option>
+          <option value="settings">11. Ajustes</option>
+        </select>
+      </label>
+      <p class="hint">También puedes usar ← → en el teclado</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" aria-label="Vista móvil Healthday">
+        <div class="notch" aria-hidden="true"></div>
+
+        <!-- 1 SPLASH -->
+        <div class="screen" data-screen="splash">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body flush center">
+            <div class="logo">
+              <div class="logo-mark">Logo</div>
+              <div class="word"><span class="h">Health</span><span class="d">day</span></div>
+              <p class="p" style="margin-top:8px">Tu día, en movimiento</p>
+            </div>
+            <p class="note">2 s → con sesión: Home · sin sesión: Login</p>
+          </div>
+        </div>
+
+        <!-- 2 ONBOARDING -->
+        <div class="screen hidden" data-screen="onboarding">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body flush">
+            <div class="logo" style="padding-top:8px">
+              <div class="logo-mark" style="width:96px;height:72px">Ilustración</div>
+            </div>
+            <h1 class="h1">Constancia sin ruido</h1>
+            <p class="p">Registra movimiento, peso y, si quieres, glucosa. Solo para ti: sin retos ni redes.</p>
+            <div class="box stack">
+              <span class="label">¿Usas glucosa?</span>
+              <div class="chips">
+                <span class="chip on">Sí, mostrarla</span>
+                <span class="chip">No, ocultarla</span>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <div class="dots" aria-hidden="true">
+              <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button type="button" class="btn btn-primary">Continuar</button>
+            <button type="button" class="btn btn-ghost">Saltar</button>
+          </div>
+        </div>
+
+        <!-- 3 LOGIN -->
+        <div class="screen hidden" data-screen="login">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body flush center">
+            <div class="logo">
+              <div class="logo-mark">Logo</div>
+              <div class="word"><span class="h">Health</span><span class="d">day</span></div>
+            </div>
+            <p class="p" style="text-align:center">
+              Entra con tu cuenta de Google. Los datos quedan en este dispositivo; la nube es opcional.
+            </p>
+            <button type="button" class="btn btn-google">
+              <span class="g-ico" aria-hidden="true"></span>
+              Continuar con Google
+            </button>
+            <div class="box stack">
+              <div class="row-between">
+                <span class="label" style="color:var(--ink);font-size:13px">Sincronizar en la nube</span>
+                <span class="switch" aria-hidden="true"></span>
+              </div>
+              <p class="p" style="font-size:12px">Desactivado = solo local. Puedes cambiarlo luego en Ajustes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 HOME EMPTY -->
+        <div class="screen hidden" data-screen="home-empty">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body">
+            <div class="row-between">
+              <div>
+                <p class="p">Lunes 30 nov</p>
+                <h1 class="h1">Buenos días</h1>
+              </div>
+              <span class="badge">Lunes · peso</span>
+            </div>
+            <div class="box">
+              <h2 class="h2">Hoy en el plan</h2>
+              <div class="box-dashed" style="margin-top:8px">
+                <p class="p">Aún no hay nada planificado para hoy.</p>
+                <p class="p" style="margin-top:6px;color:var(--teal)">Ir al plan semanal</p>
+              </div>
+            </div>
+            <div class="box">
+              <h2 class="h2">Resumen del día</h2>
+              <div class="box-dashed" style="margin-top:8px">
+                <p class="p">Sin sesiones registradas.</p>
+                <p class="p" style="margin-top:6px">Pulsa + para registrar tu primera actividad.</p>
+              </div>
+            </div>
+            <div class="stack">
+              <span class="label">Acciones rápidas</span>
+              <div class="chips">
+                <span class="chip">+ Actividad</span>
+                <span class="chip">+ Peso</span>
+                <span class="chip">+ Glucosa</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="fab" aria-label="Registrar">+</button>
+          <nav class="tabbar" aria-label="Navegación">
+            <div class="tab on"><span class="tab-ico"></span>Hoy</div>
+            <div class="tab"><span class="tab-ico"></span>Plan</div>
+            <div class="tab"><span class="tab-ico"></span>Progreso</div>
+            <div class="tab"><span class="tab-ico"></span>Más</div>
+          </nav>
+        </div>
+
+        <!-- 5 HOME FILLED -->
+        <div class="screen hidden" data-screen="home">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body">
+            <div class="row-between">
+              <div>
+                <p class="p">Lunes 30 nov</p>
+                <h1 class="h1">Buenos días</h1>
+              </div>
+              <span class="badge teal">1/2 hechas</span>
+            </div>
+            <div class="box stack">
+              <h2 class="h2">Hoy en el plan</h2>
+              <div class="item">
+                <span class="badge teal">Hecha</span>
+                <div>
+                  <strong style="font-size:14px">Pesas en casa</strong>
+                  <p class="p">07:30 · Exigente</p>
+                </div>
+              </div>
+              <div class="item">
+                <span class="badge mute">Pendiente</span>
+                <div>
+                  <strong style="font-size:14px">Natación</strong>
+                  <p class="p">18:00 · planificada</p>
+                </div>
+              </div>
+            </div>
+            <div class="box stack">
+              <div class="row-between">
+                <h2 class="h2">Peso semanal</h2>
+                <span class="p">Pendiente</span>
+              </div>
+              <button type="button" class="btn btn-secondary">Registrar peso del lunes</button>
+            </div>
+          </div>
+          <button type="button" class="fab" aria-label="Registrar">+</button>
+          <nav class="tabbar" aria-label="Navegación">
+            <div class="tab on"><span class="tab-ico"></span>Hoy</div>
+            <div class="tab"><span class="tab-ico"></span>Plan</div>
+            <div class="tab"><span class="tab-ico"></span>Progreso</div>
+            <div class="tab"><span class="tab-ico"></span>Más</div>
+          </nav>
+        </div>
+
+        <!-- 6 ACTIVITY -->
+        <div class="screen hidden" data-screen="activity">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body flush">
+            <div class="topnav">
+              <span class="back">← Cerrar</span>
+              <h2 class="h2">Nueva actividad</h2>
+              <span style="width:48px"></span>
+            </div>
+            <div class="stack">
+              <span class="label">Tipo</span>
+              <div class="chips">
+                <span class="chip on">Pesas</span>
+                <span class="chip">Natación</span>
+                <span class="chip">Pádel</span>
+                <span class="chip">Carrera</span>
+              </div>
+            </div>
+            <div class="row" style="align-items:stretch">
+              <div class="stack" style="flex:1">
+                <span class="label">Inicio</span>
+                <div class="field">07:30</div>
+              </div>
+              <div class="stack" style="flex:1">
+                <span class="label">Fin</span>
+                <div class="field">08:15</div>
+              </div>
+            </div>
+            <div class="stack">
+              <span class="label">Cansancio</span>
+              <div class="chips">
+                <span class="chip">Suave</span>
+                <span class="chip on">Normal</span>
+                <span class="chip">Exigente</span>
+                <span class="chip">Agotado</span>
+              </div>
+            </div>
+            <div class="stack">
+              <span class="label">Notas (opcional)</span>
+              <div class="field ph" style="min-height:72px;align-items:flex-start">Cómo te sentiste…</div>
+            </div>
+            <div class="box stack">
+              <span class="label" style="color:var(--ink)">Glucosa (si está activa)</span>
+              <div class="chips">
+                <span class="chip">Antes</span>
+                <span class="chip">Después</span>
+                <span class="chip">Omitir</span>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <button type="button" class="btn btn-primary">Guardar sesión</button>
+          </div>
+        </div>
+
+        <!-- 7 WEIGHT -->
+        <div class="screen hidden" data-screen="weight">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body flush">
+            <div class="topnav">
+              <span class="back">← Cerrar</span>
+              <h2 class="h2">Peso semanal</h2>
+              <span style="width:48px"></span>
+            </div>
+            <p class="p">Medición pensada para los lunes. Puedes ajustar la fecha si hace falta.</p>
+            <div class="stack">
+              <span class="label">Fecha</span>
+              <div class="field">Lun 30 nov 2026</div>
+            </div>
+            <div class="stack">
+              <span class="label">Peso (kg)</span>
+              <div class="field ph" style="font-size:28px;justify-content:center;min-height:64px;font-weight:600">72,4</div>
+            </div>
+            <div class="box stack">
+              <h2 class="h2">Últimas semanas</h2>
+              <div class="box-dashed">
+                <p class="p">Aún no hay pesos guardados.</p>
+                <p class="p" style="margin-top:4px">El primero aparecerá aquí.</p>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <button type="button" class="btn btn-primary">Guardar peso</button>
+          </div>
+        </div>
+
+        <!-- 8 GLUCOSE -->
+        <div class="screen hidden" data-screen="glucose">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body flush">
+            <div class="topnav">
+              <span class="back">← Cerrar</span>
+              <h2 class="h2">Glucosa</h2>
+              <span style="width:48px"></span>
+            </div>
+            <div class="stack">
+              <span class="label">Momento</span>
+              <div class="chips">
+                <span class="chip on">Antes de actividad</span>
+                <span class="chip">Después</span>
+                <span class="chip">Puntual</span>
+              </div>
+            </div>
+            <div class="stack">
+              <span class="label">Vinculada a (si aplica)</span>
+              <div class="field">Pesas · hoy 07:30</div>
+            </div>
+            <div class="row" style="align-items:stretch">
+              <div class="stack" style="flex:1">
+                <span class="label">Valor (mg/dL)</span>
+                <div class="field ph" style="font-size:22px;justify-content:center">108</div>
+              </div>
+              <div class="stack" style="flex:1">
+                <span class="label">Hora</span>
+                <div class="field">07:25</div>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <button type="button" class="btn btn-primary">Guardar glucosa</button>
+            <p class="note">Si desactivas glucosa en Ajustes, esta pantalla desaparece del flujo.</p>
+          </div>
+        </div>
+
+        <!-- 9 PLAN -->
+        <div class="screen hidden" data-screen="plan">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body">
+            <div class="row-between">
+              <h1 class="h1">Plan semanal</h1>
+              <span class="p">30 nov – 6 dic</span>
+            </div>
+            <div class="box">
+              <div class="week">
+                <div class="day today">L<strong>30</strong></div>
+                <div class="day">M<strong>1</strong></div>
+                <div class="day">X<strong>2</strong></div>
+                <div class="day">J<strong>3</strong></div>
+                <div class="day">V<strong>4</strong></div>
+                <div class="day">S<strong>5</strong></div>
+                <div class="day">D<strong>6</strong></div>
+              </div>
+            </div>
+            <div class="box stack">
+              <div class="row-between">
+                <h2 class="h2">Lunes 30</h2>
+                <span class="p" style="color:var(--teal)">+ Añadir</span>
+              </div>
+              <div class="item">
+                <span class="badge teal">Pesas</span>
+                <div>
+                  <strong style="font-size:14px">Mañana</strong>
+                  <p class="p">07:30 · casa</p>
+                </div>
+              </div>
+              <div class="item">
+                <span class="badge">Natación</span>
+                <div>
+                  <strong style="font-size:14px">Tarde</strong>
+                  <p class="p">18:00 · piscina</p>
+                </div>
+              </div>
+            </div>
+            <div class="box-dashed">
+              <p class="p">Estado vacío (otro día): “Nada planificado. Añade qué toca este día.”</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Navegación">
+            <div class="tab"><span class="tab-ico"></span>Hoy</div>
+            <div class="tab on"><span class="tab-ico"></span>Plan</div>
+            <div class="tab"><span class="tab-ico"></span>Progreso</div>
+            <div class="tab"><span class="tab-ico"></span>Más</div>
+          </nav>
+        </div>
+
+        <!-- 10 HISTORY -->
+        <div class="screen hidden" data-screen="history">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body">
+            <h1 class="h1">Progreso</h1>
+            <div class="chips">
+              <span class="chip on">Actividad</span>
+              <span class="chip">Peso</span>
+              <span class="chip">Glucosa</span>
+            </div>
+            <div class="box stack">
+              <h2 class="h2">Esta semana</h2>
+              <div class="chart">Mini-gráfica · sesiones / día</div>
+            </div>
+            <div class="box stack">
+              <h2 class="h2">Historial</h2>
+              <div class="item">
+                <div style="flex:1">
+                  <div class="row-between">
+                    <strong style="font-size:14px">Pesas</strong>
+                    <span class="p">Hoy</span>
+                  </div>
+                  <p class="p">45 min · Exigente</p>
+                </div>
+              </div>
+              <div class="item">
+                <div style="flex:1">
+                  <div class="row-between">
+                    <strong style="font-size:14px">Carrera</strong>
+                    <span class="p">Sab 28</span>
+                  </div>
+                  <p class="p">32 min · Normal</p>
+                </div>
+              </div>
+            </div>
+            <div class="box-dashed">
+              <p class="p">Vacío: “Cuando registres sesiones, verás tu evolución aquí.”</p>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="Navegación">
+            <div class="tab"><span class="tab-ico"></span>Hoy</div>
+            <div class="tab"><span class="tab-ico"></span>Plan</div>
+            <div class="tab on"><span class="tab-ico"></span>Progreso</div>
+            <div class="tab"><span class="tab-ico"></span>Más</div>
+          </nav>
+        </div>
+
+        <!-- 11 SETTINGS -->
+        <div class="screen hidden" data-screen="settings">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="body">
+            <h1 class="h1">Más</h1>
+            <div class="box row" style="gap:12px">
+              <div class="avatar"></div>
+              <div>
+                <strong style="font-size:14px">Francisco</strong>
+                <p class="p">cuenta@gmail.com</p>
+              </div>
+            </div>
+            <div class="box stack">
+              <div class="row-between">
+                <div>
+                  <strong style="font-size:14px">Mostrar glucosa</strong>
+                  <p class="p">Oculta registros y atajos</p>
+                </div>
+                <span class="switch on" aria-hidden="true"></span>
+              </div>
+              <div class="row-between" style="border-top:1px solid var(--line);padding-top:8px">
+                <div>
+                  <strong style="font-size:14px">Sincronizar nube</strong>
+                  <p class="p">Tras login con Google</p>
+                </div>
+                <span class="switch" aria-hidden="true"></span>
+              </div>
+              <div class="row-between" style="border-top:1px solid var(--line);padding-top:8px">
+                <strong style="font-size:14px">Unidad de peso</strong>
+                <span class="p">kg</span>
+              </div>
+            </div>
+            <div class="box stack">
+              <strong style="font-size:14px">Instalar en el móvil</strong>
+              <p class="p">Añadir Healthday a la pantalla de inicio</p>
+            </div>
+            <button type="button" class="btn btn-secondary">Cerrar sesión</button>
+          </div>
+          <nav class="tabbar" aria-label="Navegación">
+            <div class="tab"><span class="tab-ico"></span>Hoy</div>
+            <div class="tab"><span class="tab-ico"></span>Plan</div>
+            <div class="tab"><span class="tab-ico"></span>Progreso</div>
+            <div class="tab on"><span class="tab-ico"></span>Más</div>
+          </nav>
+        </div>
+      </div>
+
+      <aside class="legend">
+        <h2>Flujo MVP</h2>
+        <ol>
+          <li><strong>Splash</strong> → decide sesión</li>
+          <li><strong>Onboarding</strong> (1ª vez)</li>
+          <li><strong>Login</strong> con Google</li>
+          <li><strong>Home</strong> (Hoy)</li>
+          <li>Registros: actividad, peso, glucosa</li>
+          <li><strong>Plan</strong> semanal</li>
+          <li><strong>Progreso</strong> / historial</li>
+          <li><strong>Más</strong> / ajustes</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const select = document.getElementById("screen-select");
+    const screens = [...document.querySelectorAll("[data-screen]")];
+    const ids = screens.map((el) => el.getAttribute("data-screen"));
+
+    function show(id) {
+      screens.forEach((el) => {
+        el.classList.toggle("hidden", el.getAttribute("data-screen") !== id);
+      });
+      select.value = id;
+    }
+
+    select.addEventListener("change", () => show(select.value));
+
+    document.addEventListener("keydown", (e) => {
+      const i = ids.indexOf(select.value);
+      if (e.key === "ArrowRight" && i < ids.length - 1) show(ids[i + 1]);
+      if (e.key === "ArrowLeft" && i > 0) show(ids[i - 1]);
+    });
+
+    show(select.value);
+  </script>
+</body>
+</html>
